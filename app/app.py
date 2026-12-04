@@ -15,13 +15,12 @@ from dataclasses import asdict, replace
 from pathlib import Path
 from tkinter import colorchooser, messagebox, ttk
 
-from gk16 import CUSTOM_SLOT, MODES, PALETTE, Keyboard, State
+from gk16 import CUSTOM_SLOT, MODES, PALETTE, Keyboard, State, data_dir
 from designs import DESIGNS
 from perkey import map_preview_keys, upload
 
-HERE = Path(__file__).parent
-PRESETS_FILE = HERE / "presets.json"
-RULES_FILE = HERE / "rules.json"
+PRESETS_FILE = data_dir() / "presets.json"
+RULES_FILE = data_dir() / "rules.json"
 
 BG, PANEL, FG, DIM, ACCENT = "#0e0f13", "#171920", "#e8e8ee", "#7c7f8c", "#b06cff"
 

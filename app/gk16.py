@@ -19,7 +19,19 @@ from pathlib import Path
 
 import hid
 
-CUSTOM_FILE = Path(__file__).parent / "last_custom_colour.json"
+def data_dir() -> Path:
+    """Where user files (presets, rules, last colour) live.
+    Next to the code when run from source; %APPDATA%/GK16 Studio when packaged as an .exe."""
+    import os
+    import sys
+    if getattr(sys, "frozen", False):
+        d = Path(os.environ.get("APPDATA", Path.home())) / "GK16 Studio"
+        d.mkdir(parents=True, exist_ok=True)
+        return d
+    return Path(__file__).parent
+
+
+CUSTOM_FILE = data_dir() / "last_custom_colour.json"
 
 VID, PID = 0x04D9, 0xA1CD
 CMD_PAGE = 0xFF01     # interface 2: 8-byte feature + 64-byte output report

@@ -2,8 +2,28 @@
 
 **Official Firefly software not changing your keyboard's lighting? This is why, and how to fix it.**
 
+![A real CB-GK-16 Firefly running a custom per-key heart uploaded with this project](docs/keyboard.jpg)
+
 Clicking colours, effects or **ALL SAVE** in Cosmic Byte's Firefly app (V5, July 23) does nothing on newer
 CB-GK-16 Firefly boards (USB `04D9:A1CD`). There's no error message; the keyboard just doesn't change.
+
+> ⭐ **If this fixed your keyboard, please star the repo** so other Firefly owners can find it.
+
+## Download (no Python needed)
+
+Get both files from the **[latest release](../../releases/latest)**:
+
+| File | What it does |
+|---|---|
+| **GK16 Studio.exe** | Open-source lighting app: all effects, custom colours, per-key painter, 36 designs. Just double-click. |
+| **Firefly Fixed.exe** | Opens the *official* Cosmic Byte Firefly app with the bug fixed. Needs the official app installed first, and asks for admin like the original. |
+
+Use only one of them at a time. Windows SmartScreen may warn because the files aren't code-signed. Click
+**More info → Run anyway**, or build them yourself from source (see below).
+
+![GK16 Studio](docs/app.png)
+
+### 36 built-in designs
 
 ![Designs included in GK16 Studio](design_gallery.png)
 
@@ -19,10 +39,10 @@ firmware.
 | | |
 |---|---|
 | **Firefly (Fixed)** – `tools/firefly_fixed.py` | Starts the *official* app with the version check bypassed in memory. No files are modified. Only commands verified on a real `0x0202` board are let through (lighting, per-key pictures). Key remapping and macros are blocked to be safe. |
-| **GK16 Studio** – `app/` | Open-source replacement app: all 12 built-in effects, any custom colour, brightness/speed, live view of what's on the keyboard, presets, per-app auto rules, a **per-key painter** and **35 ready-made designs** (hearts, synthwave, aurora, galaxy, gaming…). |
+| **GK16 Studio** – `app/` | Open-source replacement app: all 12 built-in effects, any custom colour, brightness/speed, live view of what's on the keyboard, presets, per-app auto rules, a **per-key painter** and **36 ready-made designs** (hearts, synthwave, aurora, galaxy, gaming…). |
 | `tools/` | The research tools used to work all this out (USB capture parser, Frida tracers, test scripts). |
 
-## Setup (Windows)
+## Run from source (Windows)
 
 1. Install **Python 3.10+** from python.org. Tick "Add to PATH" and leave the `py` launcher enabled.
 2. Install the official **Firefly software** from Cosmic Byte's Firefly product page. GK16 Studio reads its key map file,
@@ -34,6 +54,13 @@ firmware.
    ```
 4. Open **GK16 Studio** or **Firefly (Fixed)** from the Start menu, Windows Search or the desktop.
    Use only one of them at a time, because only one app can talk to the keyboard.
+
+To build the `.exe` files yourself:
+```powershell
+py -m pip install pyinstaller
+py -m PyInstaller --onefile --windowed --name "GK16 Studio" --icon docs\icon.ico --paths app --hidden-import hid app\app.py
+py -m PyInstaller --onefile --windowed --uac-admin --name "Firefly Fixed" --icon docs\icon.ico --collect-all frida tools\firefly_fixed.py
+```
 
 `Firefly (Fixed)` asks for admin (the original app requires it). It checks the SHA-256 of `FIREFLY.exe`
 and refuses to run on a different build, because the in-memory patch is version-specific.

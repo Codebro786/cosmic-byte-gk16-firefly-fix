@@ -21,7 +21,11 @@ EXE = r"C:\Program Files (x86)\Cosmic Byte\Firefly\FIREFLY.exe"
 # The code addresses below are only valid for this exact build
 # ("Firefly Keyboard Software V5 July 23", FireflySetup_20230710_Black.exe).
 KNOWN_SHA256 = "1bcb51b40803cb1d0f1c2b6c90fe0bcb6596ab8faf8c299ed905028792c140a3"
-LOG = Path(__file__).resolve().parent.parent / "captures" / "firefly_fixed.log"
+if getattr(sys, "frozen", False):
+    import os
+    LOG = Path(os.environ.get("APPDATA", Path.home())) / "GK16 Studio" / "firefly_fixed.log"
+else:
+    LOG = Path(__file__).resolve().parent.parent / "captures" / "firefly_fixed.log"
 
 JS = r"""
 const base = Process.enumerateModules()[0].base;

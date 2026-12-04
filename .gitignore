@@ -10,3 +10,7 @@ app/rules.json
 
 __pycache__/
 *.pyc
+
+build/
+dist/
+*.spec

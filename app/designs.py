@@ -85,6 +85,20 @@ def love_inverse(cx, cy, row, label):
     return (255, 0, 160)
 
 
+PHOTO_HEART = {1: {"2", "3", "4", "7", "8", "9"},
+               2: {"Q", "W", "E", "R", "T", "Y", "U", "I", "O"},
+               3: {"S", "D", "F", "G", "H", "J", "K"},
+               4: {"C", "V", "B", "N"},
+               5: {"Space"}}
+
+
+def github_upload(cx, cy, row, label):
+    # The very first heart (as in the original photo), purple, on very dim white.
+    if label in PHOTO_HEART.get(row, ()):
+        return (160, 0, 255)
+    return (30, 30, 30)
+
+
 def rainbow(cx, cy, row, label):
     # Classic per-key rainbow, angled slightly.
     return _hsv(cx / 21 + cy / 30)
@@ -327,6 +341,7 @@ DESIGNS = {
     "Love at night": love_night,
     "Love at night v2 (white)": love_white,
     "Love at night v3 (inverse)": love_inverse,
+    "GitHub upload": github_upload,
     "Pink to purple": pink_purple,
     "Rainbow": rainbow,
     "Gamer (WASD)": gamer,
